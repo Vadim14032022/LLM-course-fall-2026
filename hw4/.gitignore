@@ -1,0 +1,9 @@
+data/
+materials/
+execution/
+runs/
+adapters/
+*.zip
+__pycache__/
+*.pyc
+.venv/

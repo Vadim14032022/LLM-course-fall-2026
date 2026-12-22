@@ -1,0 +1,152 @@
+{
+  "collection": {
+    "generations": 1280,
+    "mixed": 171,
+    "pairs": 228,
+    "peak_gib": 4.449891567230225,
+    "seconds": 280.3705671839998
+  },
+  "inference": {
+    "dev_base": {
+      "count": 300,
+      "mean_answer_tokens": 86.01666666666667,
+      "parsed": 295,
+      "peak_gib": 4.353065013885498,
+      "seconds": 62.50701547099743
+    },
+    "dev_dpo": {
+      "count": 300,
+      "mean_answer_tokens": 111.44333333333333,
+      "parsed": 284,
+      "peak_gib": 4.354804515838623,
+      "seconds": 66.06274681599825
+    },
+    "dev_dpo_alt": {
+      "count": 300,
+      "mean_answer_tokens": 104.83,
+      "parsed": 287,
+      "peak_gib": 4.354804515838623,
+      "seconds": 64.56263261600179
+    },
+    "dev_dpo_one": {
+      "count": 300,
+      "mean_answer_tokens": 99.41,
+      "parsed": 291,
+      "peak_gib": 4.354804515838623,
+      "seconds": 60.00490143299976
+    },
+    "dev_dpo_short": {
+      "count": 300,
+      "mean_answer_tokens": 67.86333333333333,
+      "parsed": 297,
+      "peak_gib": 4.354804515838623,
+      "seconds": 61.06092681099835
+    },
+    "dev_grpo": {
+      "count": 300,
+      "mean_answer_tokens": 101.21333333333334,
+      "parsed": 292,
+      "peak_gib": 4.354804515838623,
+      "seconds": 62.64350187300079
+    },
+    "dev_zero": {
+      "count": 300,
+      "mean_answer_tokens": 79.01,
+      "parsed": 235,
+      "peak_gib": 4.187526702880859,
+      "seconds": 69.80428073200164
+    },
+    "repeat_dpo": {
+      "count": 64,
+      "mean_answer_tokens": 109.6875,
+      "parsed": 64,
+      "peak_gib": 4.263166904449463,
+      "seconds": 14.485031145999528
+    },
+    "repeat_grpo": {
+      "count": 64,
+      "mean_answer_tokens": 109.6875,
+      "parsed": 64,
+      "peak_gib": 4.263166904449463,
+      "seconds": 13.329389393999008
+    },
+    "test_answers_base": {
+      "count": 1319,
+      "mean_answer_tokens": 92.90978013646702,
+      "parsed": 1288,
+      "peak_gib": 4.508694171905518,
+      "seconds": 259.55495900000096
+    },
+    "test_answers_dpo": {
+      "count": 1319,
+      "mean_answer_tokens": 104.49886277482942,
+      "parsed": 1269,
+      "peak_gib": 4.508358478546143,
+      "seconds": 269.5927668709992
+    },
+    "test_answers_grpo": {
+      "count": 1319,
+      "mean_answer_tokens": 108.93404094010614,
+      "parsed": 1265,
+      "peak_gib": 4.508358478546143,
+      "seconds": 309.56051896200006
+    }
+  },
+  "training": {
+    "dpo": {
+      "beta": 0.1,
+      "generations": 1280,
+      "gpu": "NVIDIA GeForce RTX 4080",
+      "loss": 0.6052266424685194,
+      "method": "dpo",
+      "peak_gib": 3.1625208854675293,
+      "steps": 114,
+      "train_minutes": 2.302722691099977,
+      "trainable_params": 5411328
+    },
+    "dpo_alt": {
+      "beta": 0.3,
+      "generations": 1280,
+      "gpu": "NVIDIA GeForce RTX 4080",
+      "loss": 0.521126144418591,
+      "method": "dpo_alt",
+      "peak_gib": 3.156702995300293,
+      "steps": 114,
+      "train_minutes": 2.12808688795,
+      "trainable_params": 5411328
+    },
+    "dpo_one": {
+      "beta": 0.1,
+      "generations": 1280,
+      "gpu": "NVIDIA GeForce RTX 4080",
+      "loss": 0.6801191505632902,
+      "method": "dpo_one",
+      "peak_gib": 3.156702995300293,
+      "steps": 57,
+      "train_minutes": 1.333645990583318,
+      "trainable_params": 5411328
+    },
+    "dpo_short": {
+      "beta": 0.1,
+      "generations": 1280,
+      "gpu": "NVIDIA GeForce RTX 4080",
+      "loss": 0.6082073249096094,
+      "method": "dpo_short",
+      "peak_gib": 3.156235694885254,
+      "steps": 86,
+      "train_minutes": 1.8078677736999453,
+      "trainable_params": 5411328
+    },
+    "grpo": {
+      "beta": 0.0,
+      "generations": 1280,
+      "gpu": "NVIDIA GeForce RTX 4080",
+      "loss": 1.1175870895385742e-09,
+      "method": "grpo",
+      "peak_gib": 5.141140937805176,
+      "steps": 40,
+      "train_minutes": 9.367318258549979,
+      "trainable_params": 5411328
+    }
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "base": {
+    "n": 300,
+    "accuracy": 0.42,
+    "answer_share": 0.9833333333333333,
+    "missing": 0,
+    "duplicates": 0,
+    "extra_ids": 0,
+    "field_mismatch": 0,
+    "dev_format": {
+      "total": 300,
+      "parsed": 295,
+      "repeats_example": 1,
+      "bare": 0,
+      "short_prefix": 0,
+      "multiple": 0
+    },
+    "test_format": {
+      "total": 1319,
+      "parsed": 1288,
+      "repeats_example": 19,
+      "bare": 0,
+      "short_prefix": 6,
+      "multiple": 2
+    }
+  },
+  "dpo": {
+    "n": 300,
+    "accuracy": 0.5233333333333333,
+    "answer_share": 0.9466666666666667,
+    "missing": 0,
+    "duplicates": 0,
+    "extra_ids": 0,
+    "field_mismatch": 0,
+    "dev_format": {
+      "total": 300,
+      "parsed": 284,
+      "repeats_example": 5,
+      "bare": 0,
+      "short_prefix": 0,
+      "multiple": 0
+    },
+    "comparison": {
+      "only_new": 48,
+      "only_base": 17,
+      "p_value": 0.00015210657584807544,
+      "delta": 0.10333333333333333
+    }
+  },
+  "dpo_alt": {
+    "n": 300,
+    "accuracy": 0.4766666666666667,
+    "answer_share": 0.9566666666666667,
+    "missing": 0,
+    "duplicates": 0,
+    "extra_ids": 0,
+    "field_mismatch": 0,
+    "dev_format": {
+      "total": 300,
+      "parsed": 287,
+      "repeats_example": 6,
+      "bare": 0,
+      "short_prefix": 0,
+      "multiple": 0
+    },
+    "comparison": {
+      "only_new": 35,
+      "only_base": 18,
+      "p_value": 0.027008317653722358,
+      "delta": 0.0566666666666667
+    }
+  },
+  "dpo_short": {
+    "n": 300,
+    "accuracy": 0.41333333333333333,
+    "answer_share": 0.99,
+    "missing": 0,
+    "duplicates": 0,
+    "extra_ids": 0,
+    "field_mismatch": 0,
+    "dev_format": {
+      "total": 300,
+      "parsed": 297,
+      "repeats_example": 3,
+      "bare": 0,
+      "short_prefix": 0,
+      "multiple": 0
+    },
+    "comparison": {
+      "only_new": 33,
+      "only_base": 35,
+      "p_value": 0.9035973456835125,
+      "delta": -0.006666666666666654
+    }
+  },
+  "dpo_one": {
+    "n": 300,
+    "accuracy": 0.48,
+    "answer_share": 0.97,
+    "missing": 0,
+    "duplicates": 0,
+    "extra_ids": 0,
+    "field_mismatch": 0,
+    "dev_format": {
+      "total": 300,
+      "parsed": 291,
+      "repeats_example": 8,
+      "bare": 0,
+      "short_prefix": 0,
+      "multiple": 0
+    },
+    "comparison": {
+      "only_new": 32,
+      "only_base": 14,
+      "p_value": 0.011351591436778108,
+      "delta": 0.06
+    },
+    "test_format": {
+      "total": 1319,
+      "parsed": 1269,
+      "repeats_example": 47,
+      "bare": 0,
+      "short_prefix": 0,
+      "multiple": 6
+    }
+  },
+  "grpo": {
+    "n": 300,
+    "accuracy": 0.43333333333333335,
+    "answer_share": 0.9733333333333334,
+    "missing": 0,
+    "duplicates": 0,
+    "extra_ids": 0,
+    "field_mismatch": 0,
+    "dev_format": {
+      "total": 300,
+      "parsed": 292,
+      "repeats_example": 1,
+      "bare": 0,
+      "short_prefix": 0,
+      "multiple": 0
+    },
+    "comparison": {
+      "only_new": 26,
+      "only_base": 22,
+      "p_value": 0.6654658120766186,
+      "delta": 0.013333333333333364
+    },
+    "test_format": {
+      "total": 1319,
+      "parsed": 1265,
+      "repeats_example": 5,
+      "bare": 0,
+      "short_prefix": 0,
+      "multiple": 0
+    }
+  },
+  "base_zero": {
+    "n": 300,
+    "accuracy": 0.3,
+    "answer_share": 0.7833333333333333,
+    "missing": 0,
+    "duplicates": 0,
+    "extra_ids": 0,
+    "field_mismatch": 0
+  },
+  "grpo_vs_final_dpo": {
+    "only_new": 15,
+    "only_base": 29,
+    "p_value": 0.048766765904474596,
+    "delta": -0.046666666666666634
+  },
+  "short_vs_dpo": {
+    "only_new": 19,
+    "only_base": 52,
+    "p_value": 0.00011226864689498799,
+    "delta": -0.10999999999999999
+  },
+  "dpo_alt_vs_dpo": {
+    "only_new": 13,
+    "only_base": 27,
+    "p_value": 0.03847730828420026,
+    "delta": -0.046666666666666634
+  },
+  "rollout_format": {
+    "total": 1280,
+    "parsed": 1220,
+    "repeats_example": 15,
+    "bare": 1,
+    "short_prefix": 4,
+    "multiple": 1
+  },
+  "rewarded_format": {
+    "total": 495,
+    "parsed": 495,
+    "repeats_example": 1,
+    "bare": 0,
+    "short_prefix": 0,
+    "multiple": 0
+  },
+  "mixed_grpo": 158
+}

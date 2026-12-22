@@ -1,0 +1,43 @@
+{
+  "base": {
+    "total": 1319,
+    "parsed": 1288,
+    "repeats_example": 19,
+    "bare": 0,
+    "short_prefix": 6,
+    "multiple": 2,
+    "file_sha256": "f4d4de588f86fa1af371ac5bc7675cb874d361541a7aab19e46e1751c0c988af"
+  },
+  "dpo": {
+    "total": 1319,
+    "parsed": 1269,
+    "repeats_example": 47,
+    "bare": 0,
+    "short_prefix": 0,
+    "multiple": 6,
+    "file_sha256": "da96f6393ea4279e71f7a9f92d7a806fabb9066d1789f9c3ef3f70fc24bfe136",
+    "variant": "dpo_one",
+    "archive_sha256": "fae6b5dead0a1ad3f9f69ed430bed25137328c92d6f64709966c96869c611d07",
+    "format_ok": true,
+    "matching_numbers": 64,
+    "sample": 64,
+    "repro_ok": true,
+    "gpu": "NVIDIA GeForce RTX 4080"
+  },
+  "grpo": {
+    "total": 1319,
+    "parsed": 1265,
+    "repeats_example": 5,
+    "bare": 0,
+    "short_prefix": 0,
+    "multiple": 0,
+    "file_sha256": "aaf02a2144cb04b3af13cde27674676a04d22e673196af23af1696a53da4c5bf",
+    "variant": "grpo",
+    "archive_sha256": "7acd651b809de87bad7fde9565efaa8418799ed1f98d9afe8fcb0be3f4ca1925",
+    "format_ok": true,
+    "matching_numbers": 64,
+    "sample": 64,
+    "repro_ok": true,
+    "gpu": "NVIDIA GeForce RTX 4080"
+  }
+}
