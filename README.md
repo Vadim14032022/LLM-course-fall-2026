@@ -1,3 +1,7 @@
+# LLM-course-fall-2026
+
+[ДЗ 1](hw1/README.md)
+
 # Семенов Вадим, М05-604. ДЗ 3: LoRA и вызов инструментов
 
 Обучение адаптеров Qwen3.5-0.8B для выбора функций и аргументов в JSON. [Исходное задание](https://github.com/Dustin-RS/LLM_MIPT/tree/mipt_26f/homeworks/hw03_lora_tools)
