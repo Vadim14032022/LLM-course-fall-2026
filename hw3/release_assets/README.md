@@ -8,4 +8,4 @@
 
 SHA256 `hw03_lora_adapter.zip`: `29b8663a30c28730b39fa723b18a34079131db23725d82d5cf1f7b1fd896a4e6`
 
-Конфигурация, команды и отчет находятся в [репозитории](https://github.com/Vadim14032022/LLM-course-fall-2026)
+Конфигурация, команды и отчет находятся в [репозитории](https://github.com/Vadim14032022/LLM-course-fall-2026/tree/main/hw3)

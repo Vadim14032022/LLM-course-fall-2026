@@ -16,6 +16,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Publish adapter archive
+        working-directory: hw3
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

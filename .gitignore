@@ -218,15 +218,3 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
-
-__pycache__/
-*.pyc
-.venv/
-data/
-materials/
-execution/
-outputs/
-adapters/
-*.trace.jsonl
-*.runtime.json
-
