@@ -1,0 +1,275 @@
+{
+  "selected": {
+    "name": "lora_r16_all",
+    "trainable_params": 10822656,
+    "train_minutes": 13.46439186303334,
+    "peak_memory_gb": 9.20791482925415,
+    "dev_accuracy": 0.8066666666666666
+  },
+  "execution": {
+    "status": "completed",
+    "completed": [
+      "prepare",
+      "base_zero",
+      "base_three",
+      "base_test",
+      "train_lora_r8_all",
+      "dev_lora_r8_all",
+      "train_lora_r16_all",
+      "dev_lora_r16_all",
+      "train_lora_r16_attention",
+      "dev_lora_r16_attention",
+      "train_qlora_r16_all",
+      "dev_qlora_r16_all",
+      "final_test"
+    ],
+    "started_at": 1797898505.7818813,
+    "updated_at": 1797902865.903814,
+    "stage": "final_test",
+    "selected": {
+      "name": "lora_r16_all",
+      "trainable_params": 10822656,
+      "train_minutes": 13.46439186303334,
+      "peak_memory_gb": 9.20791482925415,
+      "dev_accuracy": 0.8066666666666666
+    },
+    "finished_at": 1797902865.903811
+  },
+  "training_source": {
+    "git_commit": "3a904f39db392beeed4b0f181d546d1aca6068fe",
+    "sha256": {
+      "train.py": "0e7fd3072500dc52f285b13e1abb3eb780fa23b30a59bd5cc5a199f12a9516ab",
+      "predict.py": "277edee6c29efe777fb64bbc5f5e5a7bc2049f85c02b50a76471e9de2879b0e9",
+      "prepare.py": "8a1a614e154f3722ab9f52e55febc627a294243942ae79f93fd84e2d1880dc53",
+      "run_experiments.py": "d4702bdd2a9e27fa7bc8e3dc320683419b64d74f34b63bd7337fdc1090772cef",
+      "src/common.py": "e802d6eb8f5b582f46476445ef90dd197c4089ee69d7a5727122a8418a970e01",
+      "configs/experiments.json": "32fbaa47c3d04db53607ee8d3fffd1b2ab493e99ac26d9f6526156586ffc114b",
+      "score.py": "3783103806f0364aac954bfdd1b52262a57f0dbda4d229b21b74564999649120",
+      "requirements.txt": "e027782b0f1ae3e7f82e202ef0e4d969be825c10457a2e022ff063450f3848b1",
+      "requirements-lock.txt": "8f780179d34188782957e8447ffc167dd1166b95bbf38f3df348f3c2fc46326f"
+    }
+  },
+  "data_preparation": {
+    "course_commit": "1347d27bbeef34551cee8e9ac4983541487af2f4",
+    "hashes": {
+      "train": "57690995b6177670a1ad524a2a8b8d0f0a6db6ad58d401b0c92ed262c6c32c1b",
+      "dev": "a602738888273e8690a75e2e3427a115d45112cad1800374749c568d78b905db",
+      "test_inputs": "b3ae1cc7d8a05f19eea416c3c41d112c1a41a98320abdbdb6c7eca3adeeee1fa"
+    },
+    "split_sizes": {
+      "train": 5000,
+      "dev": 300,
+      "test_inputs": 500
+    },
+    "training_examples": 6250,
+    "added_no_tool": 1250,
+    "augmentation": "Remove all called functions from existing train examples that retain at least one distractor tool; preserve query; set answers to []",
+    "seed": 42
+  },
+  "training": {
+    "lora_r8_all": {
+      "name": "lora_r8_all",
+      "trainable_params": 5411328,
+      "train_minutes": 13.55976111444999,
+      "peak_memory_gb": 9.187756061553955,
+      "training_examples": 6250,
+      "omitted_examples": 0,
+      "steps": 391,
+      "gpu": "NVIDIA GeForce RTX 4080",
+      "torch": "2.14.1+cu130",
+      "metrics": {
+        "train_runtime": 813.1792,
+        "train_samples_per_second": 7.686,
+        "train_steps_per_second": 0.481,
+        "total_flos": 8045679746979840.0,
+        "train_loss": 0.06136576106767063,
+        "epoch": 1.0
+      },
+      "common": {
+        "seed": 42,
+        "epochs": 1,
+        "learning_rate": 0.0002,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 8,
+        "max_length": 2048,
+        "lora_dropout": 0.05,
+        "warmup_ratio": 0.03
+      },
+      "adapter": {
+        "rank": 8,
+        "alpha": 16,
+        "targets": "all-linear",
+        "quantized": false
+      }
+    },
+    "lora_r16_attention": {
+      "name": "lora_r16_attention",
+      "trainable_params": 4915200,
+      "train_minutes": 10.045829247333328,
+      "peak_memory_gb": 9.18590784072876,
+      "training_examples": 6250,
+      "omitted_examples": 0,
+      "steps": 391,
+      "gpu": "NVIDIA GeForce RTX 4080",
+      "torch": "2.14.1+cu130",
+      "metrics": {
+        "train_runtime": 602.3666,
+        "train_samples_per_second": 10.376,
+        "train_steps_per_second": 0.649,
+        "total_flos": 8037752256583680.0,
+        "train_loss": 0.06196992581262422,
+        "epoch": 1.0
+      },
+      "common": {
+        "seed": 42,
+        "epochs": 1,
+        "learning_rate": 0.0002,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 8,
+        "max_length": 2048,
+        "lora_dropout": 0.05,
+        "warmup_ratio": 0.03
+      },
+      "adapter": {
+        "rank": 16,
+        "alpha": 32,
+        "targets": [
+          "in_proj_qkv",
+          "in_proj_z",
+          "out_proj",
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj"
+        ],
+        "quantized": false
+      }
+    },
+    "qlora_r16_all": {
+      "name": "qlora_r16_all",
+      "trainable_params": 10822656,
+      "train_minutes": 16.52804839666666,
+      "peak_memory_gb": 7.596553325653076,
+      "training_examples": 6250,
+      "omitted_examples": 0,
+      "steps": 391,
+      "gpu": "NVIDIA GeForce RTX 4080",
+      "torch": "2.14.1+cu130",
+      "metrics": {
+        "train_runtime": 991.2558,
+        "train_samples_per_second": 6.305,
+        "train_steps_per_second": 0.394,
+        "total_flos": 8132145841920000.0,
+        "train_loss": 0.06869186158589732,
+        "epoch": 1.0
+      },
+      "common": {
+        "seed": 42,
+        "epochs": 1,
+        "learning_rate": 0.0002,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 8,
+        "max_length": 2048,
+        "lora_dropout": 0.05,
+        "warmup_ratio": 0.03
+      },
+      "adapter": {
+        "rank": 16,
+        "alpha": 32,
+        "targets": "all-linear",
+        "quantized": true
+      }
+    },
+    "lora_r16_all": {
+      "name": "lora_r16_all",
+      "trainable_params": 10822656,
+      "train_minutes": 13.46439186303334,
+      "peak_memory_gb": 9.20791482925415,
+      "training_examples": 6250,
+      "omitted_examples": 0,
+      "steps": 391,
+      "gpu": "NVIDIA GeForce RTX 4080",
+      "torch": "2.14.1+cu130",
+      "metrics": {
+        "train_runtime": 807.4546,
+        "train_samples_per_second": 7.74,
+        "train_steps_per_second": 0.484,
+        "total_flos": 8132145841920000.0,
+        "train_loss": 0.0646163935456282,
+        "epoch": 1.0
+      },
+      "common": {
+        "seed": 42,
+        "epochs": 1,
+        "learning_rate": 0.0002,
+        "batch_size": 2,
+        "gradient_accumulation_steps": 8,
+        "max_length": 2048,
+        "lora_dropout": 0.05,
+        "warmup_ratio": 0.03
+      },
+      "adapter": {
+        "rank": 16,
+        "alpha": 32,
+        "targets": "all-linear",
+        "quantized": false
+      }
+    }
+  },
+  "validation": {
+    "status": "passed",
+    "predictions": {
+      "test_answers_base.jsonl": {
+        "examples": 500,
+        "valid_share": 0.844,
+        "sha256": "a8a8e759c8aea90cdee16fba508311dfca2ab22aec8bebac6a01ee2e34b6054e"
+      },
+      "test_answers.jsonl": {
+        "examples": 500,
+        "valid_share": 0.998,
+        "sha256": "d8a7ed1232e58cea9b9642e9c05c35c61518c7cd95309405b93de22b2d05934d"
+      }
+    },
+    "training_examples": 6250,
+    "steps_per_variant": 391,
+    "selected": {
+      "name": "lora_r16_all",
+      "trainable_params": 10822656,
+      "train_minutes": 13.46439186303334,
+      "peak_memory_gb": 9.20791482925415,
+      "dev_accuracy": 0.8066666666666666
+    },
+    "model_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+    "weights": {
+      "lora_r8_all": {
+        "sha256": "a187816c75dea1c4e8d53cb1778950e2c45d110aed50e64e05e947c6556b8ec7",
+        "tensors": 372,
+        "all_finite": true
+      },
+      "lora_r16_all": {
+        "sha256": "67c5b566d11cbaa974be58826ab0b97ec537a99508ce00d43b5e66b4541542f6",
+        "tensors": 372,
+        "all_finite": true
+      },
+      "lora_r16_attention": {
+        "sha256": "2d6c2a991d842d3c54643868fd1d83037bac1c9fc68b3d20023598da303de3ce",
+        "tensors": 156,
+        "all_finite": true
+      },
+      "qlora_r16_all": {
+        "sha256": "e4d99b048766acb7d32e875449cd18ccb9e995a7c1c027bfadbf77b14a8e1603",
+        "tensors": 372,
+        "all_finite": true
+      }
+    }
+  },
+  "reproducibility": {
+    "examples": 50,
+    "matching": 50,
+    "share": 1.0,
+    "gpu": "NVIDIA GeForce RTX 4080",
+    "different_batch_composition": true,
+    "adapter_source": "extracted release archive",
+    "archive_sha256": "29b8663a30c28730b39fa723b18a34079131db23725d82d5cf1f7b1fd896a4e6"
+  }
+}

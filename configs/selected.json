@@ -1,0 +1,7 @@
+{
+  "name": "lora_r16_all",
+  "trainable_params": 10822656,
+  "train_minutes": 13.46439186303334,
+  "peak_memory_gb": 9.20791482925415,
+  "dev_accuracy": 0.8066666666666666
+}

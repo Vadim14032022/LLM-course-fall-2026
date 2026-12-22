@@ -47,6 +47,7 @@ def main():
     memory = [float(row['peak_memory_gb']) for row in trained]
     axes[1].bar([row['name'].replace('_', '\n') for row in trained], memory, color='#2a9d8f')
     axes[1].set_ylabel('Peak CUDA allocated, GiB')
+    axes[1].set_ylim(0, max(memory) * 1.15)
     axes[1].bar_label(axes[1].containers[0], labels=[f'{value:.2f}' for value in memory], padding=3)
     fig.savefig('comparison.png', dpi=180)
     plt.close(fig)

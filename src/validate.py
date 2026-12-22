@@ -8,6 +8,9 @@ from src.common import REVISION, read_jsonl
 
 
 def main():
+    import torch
+    from safetensors.torch import load_file
+
     inputs = read_jsonl('data/test_inputs.jsonl')
     expected_ids = {row['id'] for row in inputs}
     checks = {}
@@ -26,6 +29,7 @@ def main():
     assert set(config['variants']) <= names
     assert {'base_zero', 'base_three'} <= names
     data_hashes, training_counts, steps = set(), set(), set()
+    weights = {}
     for variant in config['variants']:
         folder = Path('adapters') / variant
         prep = json.loads((folder / 'preparation.json').read_text())
@@ -37,6 +41,12 @@ def main():
         assert prep['base_revision'] == REVISION
         assert adapter['revision'] == REVISION
         assert all('lora_' in name for name in prep['trainable_modules'])
+        weight_path = folder / 'adapter_model.safetensors'
+        tensors = load_file(str(weight_path), device='cpu')
+        assert all('lora_' in name and torch.isfinite(value).all() for name, value in tensors.items())
+        assert all(torch.count_nonzero(value) > 0 for name, value in tensors.items() if 'lora_B' in name)
+        assert sum(value.numel() for value in tensors.values()) == metrics['trainable_params']
+        weights[variant] = {'sha256': hashlib.sha256(weight_path.read_bytes()).hexdigest(), 'tensors': len(tensors), 'all_finite': True}
         data_hashes.add(prep['train_sha256'])
         training_counts.add(metrics['training_examples'])
         steps.add(metrics['steps'])
@@ -47,7 +57,7 @@ def main():
     assert len(data_hashes) == len(training_counts) == len(steps) == 1
     chosen_row = next(row for row in experiments if row['name'] == selected['name'])
     assert float(chosen_row['dev_accuracy']) == max(float(row['dev_accuracy']) for row in experiments if row['name'] in config['variants'])
-    report = {'status': 'passed', 'predictions': checks, 'training_examples': next(iter(training_counts)), 'steps_per_variant': next(iter(steps)), 'selected': selected, 'model_revision': REVISION}
+    report = {'status': 'passed', 'predictions': checks, 'training_examples': next(iter(training_counts)), 'steps_per_variant': next(iter(steps)), 'selected': selected, 'model_revision': REVISION, 'weights': weights}
     Path('execution/submission_validation.json').write_text(json.dumps(report, indent=2))
     print(json.dumps(report, indent=2))
 
