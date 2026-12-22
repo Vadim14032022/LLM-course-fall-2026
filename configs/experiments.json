@@ -1,0 +1,18 @@
+{
+  "common": {
+    "seed": 42,
+    "epochs": 1,
+    "learning_rate": 0.0002,
+    "batch_size": 2,
+    "gradient_accumulation_steps": 8,
+    "max_length": 2048,
+    "lora_dropout": 0.05,
+    "warmup_ratio": 0.03
+  },
+  "variants": {
+    "lora_r8_all": {"rank": 8, "alpha": 16, "targets": "all-linear", "quantized": false},
+    "lora_r16_all": {"rank": 16, "alpha": 32, "targets": "all-linear", "quantized": false},
+    "lora_r16_attention": {"rank": 16, "alpha": 32, "targets": ["in_proj_qkv", "in_proj_z", "out_proj", "q_proj", "k_proj", "v_proj", "o_proj"], "quantized": false},
+    "qlora_r16_all": {"rank": 16, "alpha": 32, "targets": "all-linear", "quantized": true}
+  }
+}

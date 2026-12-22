@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+data/
+materials/
+execution/
+outputs/
+adapters/
+*.trace.jsonl
+*.runtime.json
+
