@@ -1,0 +1,26 @@
+name: Publish HW03 adapter
+
+on:
+  push:
+    tags:
+      - 'hw03-v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Publish adapter archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -f release_assets/hw03_lora_adapter.zip
+          if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release create "$GITHUB_REF_NAME" --verify-tag --title "HW03 LoRA tool calling" --notes-file release_assets/README.md
+          fi
+          gh release upload "$GITHUB_REF_NAME" release_assets/hw03_lora_adapter.zip --clobber
