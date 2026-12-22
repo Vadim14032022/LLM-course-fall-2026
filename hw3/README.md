@@ -1,41 +1,103 @@
-# Семенов Вадим, М05-604. ДЗ 3: LoRA и вызов инструментов
+# ДЗ 3. LoRA и вызов инструментов
 
-Обучение адаптеров Qwen3.5-0.8B для выбора функций и аргументов в JSON. [Исходное задание](https://github.com/Dustin-RS/LLM_MIPT/tree/mipt_26f/homeworks/hw03_lora_tools)
+Семенов Вадим, М05-604
 
-Итоговый вариант: LoRA r=16, alpha=32, все линейные слои, одна эпоха. На dev получено 80.67% exact match против 33% у zero-shot baseline. Полная таблица и разбор ошибок находятся в [отчете](report.md)
+На dev модель Qwen3.5-0.8B с адаптером LoRA верно выбрала функции и их аргументы в 80,67% запросов. Без адаптера и примеров в промпте точность составила 33%
 
-## Окружение
+[Условие](https://github.com/Dustin-RS/LLM_MIPT/tree/mipt_26f/homeworks/hw03_lora_tools) · [Отчет и разбор ошибок](report.md) · [Результаты экспериментов](experiments.csv) · [Готовый адаптер](https://github.com/Vadim14032022/LLM-course-fall-2026/releases/tag/hw03-v1.0)
 
-Все команды выполняются из папки `hw3`:
+## Подготовка
+
+### Linux с видеокартой NVIDIA
+
+Перейдите в папку задания и создайте виртуальное окружение с Python 3.11
 
 ```bash
 cd hw3
 ```
 
-Эксперименты выполнены на Python 3.11 и NVIDIA RTX 4080 16 ГБ. Обучение использует FP16, а не BF16. В обычной LoRA замороженные веса базы хранятся в FP32, в QLoRA используется NF4 с двойной квантизацией. Для Colab можно оставить уже установленный `torch==2.14.1`, как в окружении преподавателя. Базовая модель закреплена на ревизии `2fc06364715b967f1860aea9cf38778875588b17`. Используется `AutoModelForCausalLM` и при обучении, и при предсказании. Генерация жадная, thinking выключен, лимит 512 новых токенов. Параметры промпта и генерации одинаковы у zero-shot baseline и адаптеров. Инференс всех адаптеров выполняется с неквантованной базой, в том числе у варианта QLoRA
-
 ```bash
 python -m venv .venv
 source .venv/bin/activate
+```
+
+Если драйвер поддерживает только CUDA 12, сначала установите [PyTorch для CUDA 12.6](https://download.pytorch.org/whl/cu126/torch/)
+
+```bash
+python -m pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu126
+```
+
+Установите зависимости и подготовьте данные
+
+```bash
 python -m pip install -r requirements.txt
 python prepare.py
 ```
 
-Если драйвер поддерживает только CUDA 12, перед установкой остальных зависимостей используйте `python -m pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu126`. [Официальные сборки PyTorch](https://download.pytorch.org/whl/cu126/torch/) содержат эту версию для Python 3.11. `requirements-lock.txt` фиксирует полное окружение фактического прогона на RTX 4080 с CUDA 13.0
+### Colab
 
-В Colab выберите GPU T4, клонируйте репозиторий и перейдите в папку `hw3`. Шаги создания и активации venv там можно пропустить, зависимости устанавливаются через `%pip install -r requirements.txt`, скрипты запускаются через `!python prepare.py` и `!python predict.py ...`
+Выберите T4. Клонируйте репозиторий и перейдите в папку `hw3`. Если уже установлен `torch==2.14.1`, оставьте его
 
-`prepare.py` скачивает только выданные в задании train, dev и test inputs с закрепленной ревизии курса. Файлы данных и веса базовой модели не входят в репозиторий
+```python
+%pip install -r requirements.txt
+!python prepare.py
+```
 
-## Обучение и эксперименты
+Запускайте скрипты через `!python`, например `!python predict.py ...`
+
+## Запуск с готовым адаптером
+
+Скачайте архив и распакуйте его в `adapters/`. В папке `adapters/final` появятся веса и конфигурация адаптера `lora_r16_all`
+
+```bash
+curl --fail --location https://github.com/Vadim14032022/LLM-course-fall-2026/releases/download/hw03-v1.0/hw03_lora_adapter.zip --output hw03_lora_adapter.zip
+python -m zipfile -e hw03_lora_adapter.zip adapters
+```
+
+[Контрольная сумма архива](release_assets/SHA256SUMS)
+
+Получите ответы обеих моделей на 500 тестовых запросов
+
+```bash
+python predict.py --adapter none --input data/test_inputs.jsonl --output test_answers_base.jsonl
+python predict.py --adapter adapters/final --input data/test_inputs.jsonl --output test_answers.jsonl
+```
+
+| Модель | Ответы |
+| --- | --- |
+| Базовая | [test_answers_base.jsonl](test_answers_base.jsonl) |
+| С адаптером LoRA | [test_answers.jsonl](test_answers.jsonl) |
+
+Каждая строка содержит идентификатор запроса и список вызовов
+
+```json
+{"id":"t_0001","calls":[{"name":"function","arguments":{"value":5}}]}
+```
+
+- `calls: []` означает, что модель не выбрала ни одного инструмента
+- `calls: null` означает, что скрипт не смог разобрать ответ
+
+Скрипт сохраняет типы аргументов без изменений
+
+## Обучение
+
+### Все эксперименты
 
 ```bash
 python run_experiments.py
 ```
 
-Команда выполняет базовые замеры zero-shot и с тремя примерами на dev, получает test-ответы baseline, обучает четыре варианта, оценивает их на dev, выбирает итоговый вариант и получает его test-ответы. Конфигурации находятся в `configs/experiments.json`. Ход выполнения сохраняется в `execution/status.json`
+Скрипт сравнит базовую модель без примеров и с тремя примерами на dev. Затем обучит четыре адаптера и выберет тот, у которого выше доля точных совпадений с эталоном (exact match). Для базовой модели и лучшего адаптера скрипт сохранит ответы на тесте
 
-Отдельное обучение:
+| Файл | Содержимое |
+| --- | --- |
+| [configs/experiments.json](configs/experiments.json) | Настройки четырех вариантов |
+| `execution/status.json` | Текущий этап и список завершенных этапов |
+| [configs/selected.json](configs/selected.json) | Выбранный вариант и его результат на dev |
+
+### Один адаптер
+
+Выберите одну из четырех команд
 
 ```bash
 python train.py --variant lora_r8_all
@@ -44,46 +106,51 @@ python train.py --variant lora_r16_attention
 python train.py --variant qlora_r16_all
 ```
 
-Для отдельного повторного обучения итогового адаптера в новом каталоге:
+Для обучения итогового адаптера в отдельной папке укажите `--output adapters/final`
 
 ```bash
 python train.py --variant lora_r16_all --output adapters/final
 ```
 
-У всех вариантов одинаковые обучающие примеры, seed, число эпох и эффективный batch. Для negative-примеров удаляются все вызываемые функции из исходного списка инструментов train-примера; остается хотя бы один инструмент-дистрактор, запрос не меняется, ответ становится `[]`. Это преобразование разрешено условием. Происхождение каждой строки записывается в `data/augmentation_provenance.jsonl`. Ни генерация новых запросов через LLM, ни dev/test для обучения не используются
+## Проверка
 
-## Получение ответов
-
-```bash
-python predict.py --adapter none --input data/test_inputs.jsonl --output test_answers_base.jsonl
-python predict.py --adapter adapters/final --input data/test_inputs.jsonl --output test_answers.jsonl
-```
-
-[Итоговый адаптер в GitHub Release](https://github.com/Vadim14032022/LLM-course-fall-2026/releases/tag/hw03-v1.0). Загрузка и распаковка перед второй командой:
-
-```bash
-curl --fail --location https://github.com/Vadim14032022/LLM-course-fall-2026/releases/download/hw03-v1.0/hw03_lora_adapter.zip --output hw03_lora_adapter.zip
-python -m zipfile -e hw03_lora_adapter.zip adapters
-```
-
-Архив содержит каталог `final` с весами адаптера и конфигурацией. Базовая модель скачивается отдельно автоматически по закрепленной ревизии. Выбранная конфигурация записана в `configs/selected.json`. Контрольная сумма архива находится в `release_assets/SHA256SUMS`
-
-Каждая строка имеет вид `{"id":"t_0001","calls":[{"name":"function","arguments":{"value":5}}]}`. Если JSON не разобран, записывается `calls: null`; если инструмент не нужен, `calls: []`. Типы аргументов не исправляются и не угадываются
-
-## Оценка
+После полного запуска экспериментов проверьте точность `lora_r16_all` на dev и запустите тесты. Исходный `score.py` из задания сохранит ошибки в `outputs/errors.jsonl`
 
 ```bash
 python score.py --pred outputs/dev_lora_r16_all.jsonl --ref data/dev.jsonl --errors outputs/errors.jsonl
 python -m unittest test_common
 ```
 
-После полного прогона экспериментов можно повторить проверку файлов и построение графика:
+Проверьте файлы ответов и веса адаптеров, затем постройте [график сравнения](comparison.png)
 
 ```bash
 python -m src.validate
 python -m src.report_data
 ```
 
-`score.py` взят из задания без изменений. Фактические результаты находятся в [experiments.csv](experiments.csv) и [report.md](report.md). В `results/` сохранены метрики, контрольные суммы и результат повторного инференса. Файлы `test_answers_base.jsonl` и `test_answers.jsonl` содержат ответы на все 500 тестовых запросов
+В `results/` хранятся метрики, контрольные суммы и результаты повторной генерации
 
-Данные основаны на Salesforce/xlam-function-calling-60k, лицензия CC BY 4.0; используются только предоставленные курсом части. Помощь Codex в написании кода, проверке и оформлении работы указана в отчете
+## Условия эксперимента
+
+| Параметр | Значение |
+| --- | --- |
+| Окружение | NVIDIA RTX 4080, 16 ГБ, CUDA 13.0, Python 3.11. [Версии пакетов](requirements-lock.txt) |
+| Итоговый адаптер | LoRA, `r=16`, `alpha=32`, все линейные слои |
+| Обучение | Одна эпоха, seed 42, эффективный размер батча 16, FP16 |
+| Замороженные веса при обучении | FP32 для LoRA, NF4 с двойной квантизацией для QLoRA |
+| Модель | `AutoModelForCausalLM`, ревизия `2fc06364715b967f1860aea9cf38778875588b17` |
+| Генерация | Жадная, до 512 новых токенов, thinking выключен |
+
+Для всех адаптеров, включая QLoRA, предсказания получены с неквантованной базовой моделью. Промпт и настройки генерации те же, что у базовой модели без примеров (zero-shot)
+
+### Данные
+
+Скрипт `prepare.py` скачивает `train`, `dev` и `test_inputs` из закрепленного коммита курса. Веса модели загружаются автоматически. Данные и веса базовой модели в репозиторий не входят
+
+Все четыре адаптера обучались на одних и тех же примерах из `train`. Данные из `dev` и `test`, а также запросы, сгенерированные LLM, в обучении не использовались
+
+Отрицательные примеры получены способом, который разрешен в задании. Скрипт удаляет из списка инструментов все функции из эталонного ответа и оставляет хотя бы один неподходящий инструмент. Запрос остается прежним, ответ меняется на `[]`
+
+Для каждого отрицательного примера в `data/augmentation_provenance.jsonl` указаны идентификатор исходного запроса (`source_id`) и список удаленных функций (`removed_functions`)
+
+Данные курса взяты из Salesforce/xlam-function-calling-60k, лицензия CC BY 4.0. Участие Codex в написании кода, проверке и оформлении работы описано в [отчете](report.md)
